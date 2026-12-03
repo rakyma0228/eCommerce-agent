@@ -29,30 +29,30 @@ agent and builds up to it one mechanism at a time; chapter 1 runs with no API ke
 
 ## What is in the box
 
-| Layer | What runs |
-|---|---|
-| **Web app** | Next.js storefront, cart, checkout and orders; streaming chat that renders product cards, tables and charts; seller and admin dashboards; an approvals inbox |
-| **Orchestration** | One orchestrator, five selectable modes (below), a live graph of the run and a side-by-side compare view |
-| **Agents** | Five specialists as separate services, talking A2A 1.0, with optional MCP servers for product and inventory data |
-| **Data** | PostgreSQL with pgvector for semantic search, numbered migrations, a deterministic seeder, Redis for rate limiting |
-| **Identity** | JWT sign-in, five roles (customer, power user, seller, support, admin), identity carried to every agent and tool |
-| **Safety** | Policy-routed human approval, checkpoints and resume, guardrails, grounding checks, idempotency on money-moving actions |
-| **Quality** | An eval suite that replays without a key in CI, a red-team set, dozens of CI checks per pull request |
-| **Operations** | OpenTelemetry into the Aspire dashboard, per-request token and cost tracking, Docker Compose with prebuilt images, a draft Azure Container Apps deployment |
-| **Two backends** | All of the above in Python, and in .NET / C# behind the same frontend and database, with the differences listed in the [parity matrix](docs/parity-matrix.md) |
+| Layer             | What runs                                                                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Web app**       | Next.js storefront, cart, checkout and orders; streaming chat that renders product cards, tables and charts; seller and admin dashboards; an approvals inbox  |
+| **Orchestration** | One orchestrator, five selectable modes (below), a live graph of the run and a side-by-side compare view                                                      |
+| **Agents**        | Five specialists as separate services, talking A2A 1.0, with optional MCP servers for product and inventory data                                              |
+| **Data**          | PostgreSQL with pgvector for semantic search, numbered migrations, a deterministic seeder, Redis for rate limiting                                            |
+| **Identity**      | JWT sign-in, five roles (customer, power user, seller, support, admin), identity carried to every agent and tool                                              |
+| **Safety**        | Policy-routed human approval, checkpoints and resume, guardrails, grounding checks, idempotency on money-moving actions                                       |
+| **Quality**       | An eval suite that replays without a key in CI, a red-team set, dozens of CI checks per pull request                                                          |
+| **Operations**    | OpenTelemetry into the Aspire dashboard, per-request token and cost tracking, Docker Compose with prebuilt images, a draft Azure Container Apps deployment    |
+| **Two backends**  | All of the above in Python, and in .NET / C# behind the same frontend and database, with the differences listed in the [parity matrix](docs/parity-matrix.md) |
 
 ## One orchestrator, five orchestration modes
 
 Most agent samples show one orchestration pattern in isolation. Here the orchestrator runs the same
 request through any of five, selected per request in the chat box, so "which one should I use?" has a measured answer:
 
-| Mode | How the agents are coordinated | p50 latency | Model calls |
-|---|---|---|---|
-| `tool` (default) | The orchestrator's model picks a specialist and calls it as a tool | 10.6 s | orchestrator + specialist |
-| `handoff` | A triage agent hands the conversation to a specialist, which can hand it on | 5.1 s | triage + specialist |
-| `group-chat` | Two specialists debate, then a moderator answers | 3.2 s | 2 panelists + moderator |
-| `workflow:pre-purchase` | A fixed graph fans out to several specialists at once and merges the results | 0.26 s | none |
-| `workflow:return-replace` | A fixed sequential graph that pauses for human approval before anything is created | 0.10 s | none |
+| Mode                      | How the agents are coordinated                                                     | p50 latency | Model calls               |
+| ------------------------- | ---------------------------------------------------------------------------------- | ----------- | ------------------------- |
+| `tool` (default)          | The orchestrator's model picks a specialist and calls it as a tool                 | 10.6 s      | orchestrator + specialist |
+| `handoff`                 | A triage agent hands the conversation to a specialist, which can hand it on        | 5.1 s       | triage + specialist       |
+| `group-chat`              | Two specialists debate, then a moderator answers                                   | 3.2 s       | 2 panelists + moderator   |
+| `workflow:pre-purchase`   | A fixed graph fans out to several specialists at once and merges the results       | 0.26 s      | none                      |
+| `workflow:return-replace` | A fixed sequential graph that pauses for human approval before anything is created | 0.10 s      | none                      |
 
 ![Compare dialog: one prompt run through four orchestration modes, each card showing latency, steps, tokens, cost and the graph it took](docs/images/mode-compare.jpg)
 
@@ -77,7 +77,7 @@ multi-agent orchestration, production concerns — or the short route in the
 ## Run it
 
 ```bash
-git clone https://github.com/nitin27may/e-commerce-agents.git
+git clone https://github.com/rakyma0228/eCommerce-agent.git
 cd e-commerce-agents
 cp .env.minimal .env          # set OPENAI_API_KEY — the only variable a first run needs
 ./scripts/dev.sh --demo       # pulls prebuilt images, seeds, and starts everything
@@ -138,21 +138,21 @@ Companion demo repo for the AI article series on [nitinksingh.com](https://nitin
 
 ## Where to start
 
-| I want to... | Go here |
-|---|---|
-| **Learn MAF step by step** — start with no key | [tutorials/README.md](./tutorials/README.md) — 38 chapters; [run chapter 1](#learn) now |
-| **Just run it** | [Run it](#run-it) above — Docker, one command |
-| **Choose an orchestration pattern** | [The five modes](#one-orchestrator-five-orchestration-modes) · [benchmark](docs/orchestration-benchmark.md) · [orchestration patterns](docs/concepts/06-orchestration-patterns.md) |
-| Run the .NET backend, or Windows, or with no API key | [Quick Start](https://nitinksingh.com/e-commerce-agents/getting-started/quick-start.html) |
-| Configure it | [Configuration](docs/configuration.md) — one `.env`, and how it reaches each service |
-| Read the documentation | **[nitinksingh.com/e-commerce-agents](https://nitinksingh.com/e-commerce-agents/)** — rendered and searchable |
-| **Brand new to AI — never run a model or written an agent** | [AI Knowledge Hub](https://nitinksingh.com/ai-resources/) — eleven modules, ten labs, free and local |
-| Learn what an agent even is — new to AI/agents | [Concepts](https://nitinksingh.com/e-commerce-agents/concepts/) — start at page 01 |
-| Understand how the agents work / add a new one | [Architecture](docs/architecture.md) · [Adding an Agent](docs/adding-an-agent.md) |
-| Use the MCP server | [MCP Integration](docs/mcp-integration.md) |
-| See what shipped and what is next | [Roadmap](https://nitinksingh.com/e-commerce-agents/getting-started/roadmap.html) · [CHANGELOG](CHANGELOG.md) |
-| Look at the UI right now, nothing to install | [Live preview](https://nitinksingh.com/e-commerce-agents/preview/) (recorded answers, [how it works](docs/preview.md)) |
-| See the generative UI, test users and scenarios to try | [Demo guide](https://nitinksingh.com/e-commerce-agents/getting-started/demo-guide.html) |
+| I want to...                                                | Go here                                                                                                                                                                            |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Learn MAF step by step** — start with no key              | [tutorials/README.md](./tutorials/README.md) — 38 chapters; [run chapter 1](#learn) now                                                                                            |
+| **Just run it**                                             | [Run it](#run-it) above — Docker, one command                                                                                                                                      |
+| **Choose an orchestration pattern**                         | [The five modes](#one-orchestrator-five-orchestration-modes) · [benchmark](docs/orchestration-benchmark.md) · [orchestration patterns](docs/concepts/06-orchestration-patterns.md) |
+| Run the .NET backend, or Windows, or with no API key        | [Quick Start](https://nitinksingh.com/e-commerce-agents/getting-started/quick-start.html)                                                                                          |
+| Configure it                                                | [Configuration](docs/configuration.md) — one `.env`, and how it reaches each service                                                                                               |
+| Read the documentation                                      | **[nitinksingh.com/e-commerce-agents](https://nitinksingh.com/e-commerce-agents/)** — rendered and searchable                                                                      |
+| **Brand new to AI — never run a model or written an agent** | [AI Knowledge Hub](https://nitinksingh.com/ai-resources/) — eleven modules, ten labs, free and local                                                                               |
+| Learn what an agent even is — new to AI/agents              | [Concepts](https://nitinksingh.com/e-commerce-agents/concepts/) — start at page 01                                                                                                 |
+| Understand how the agents work / add a new one              | [Architecture](docs/architecture.md) · [Adding an Agent](docs/adding-an-agent.md)                                                                                                  |
+| Use the MCP server                                          | [MCP Integration](docs/mcp-integration.md)                                                                                                                                         |
+| See what shipped and what is next                           | [Roadmap](https://nitinksingh.com/e-commerce-agents/getting-started/roadmap.html) · [CHANGELOG](CHANGELOG.md)                                                                      |
+| Look at the UI right now, nothing to install                | [Live preview](https://nitinksingh.com/e-commerce-agents/preview/) (recorded answers, [how it works](docs/preview.md))                                                             |
+| See the generative UI, test users and scenarios to try      | [Demo guide](https://nitinksingh.com/e-commerce-agents/getting-started/demo-guide.html)                                                                                            |
 
 ---
 
@@ -273,16 +273,16 @@ Mermaid diagram rendered as a diagram. The site is generated from this repositor
 `scripts/build_docs_site.py`, so the files here are always the source of truth; nothing lives
 only on the site.
 
-| Section | What's in it |
-|---------|--------------|
-| **[Concepts](https://nitinksingh.com/e-commerce-agents/concepts/)** | 14 pages for readers new to agents — what an agent is, the agentic loop, tools, harnesses, why multi-agent, orchestration patterns, graphs, state and memory, grounding, guardrails, HITL, evaluation, observability and cost, production concerns |
-| **[Tutorials](https://nitinksingh.com/e-commerce-agents/tutorials/)** | 38 chapters. Chapters 00 to 32 ship Python and .NET (chapter 16's .NET side is a status stub and 20b is Python only); chapters 33 to 36 (injection and red team, structured output, memory, model providers) are Python only. Every chapter is gated in CI — the tests replay fixtures (Python) or drive a scripted client (.NET), so the whole suite runs with no key and no network |
-| **[Architecture](https://nitinksingh.com/e-commerce-agents/architecture/)** | [System design](docs/architecture.md) · [agent flows](docs/agent-flows.md) · [database schema](docs/database-schema.md) · [API reference](docs/api-reference.md) · [frontend](docs/frontend.md) · [workflows](docs/workflows/README.md) |
-| **[Guides](https://nitinksingh.com/e-commerce-agents/guides/)** | [Adding an agent](docs/adding-an-agent.md) · [A2A 1.0](docs/a2a.md) · [approvals](docs/approvals.md) · [merchant proposals](docs/merchant-proposals.md) · [event autonomy](docs/event-autonomy.md) · [return lifecycle](docs/return-lifecycle.md) · [DevUI](docs/devui.md) · [MCP integration](docs/mcp-integration.md) · [telemetry](docs/telemetry.md) · [security](docs/security-guide.md) · [agent quality and evals](docs/agent-quality.md) · [MAF best practices](docs/maf-best-practices.md) · [releasing](docs/releasing.md) |
-| **[Getting Started](https://nitinksingh.com/e-commerce-agents/getting-started/)** | [Quick start](docs/quick-start.md) · [configuration](docs/configuration.md) · [deployment](docs/deployment.md) · [troubleshooting](docs/troubleshooting.md) |
-| **[Reference](https://nitinksingh.com/e-commerce-agents/reference/)** | [Python vs .NET parity matrix](docs/parity-matrix.md) · [agent audit matrix](docs/agent-audit-matrix.md) · [orchestration benchmark](docs/orchestration-benchmark.md) · [reported vs actual](docs/reported-vs-actual.md) · [glossary](tutorials/_shared/jargon-glossary.md) · [Mermaid style guide](tutorials/_shared/mermaid-style-guide.md) |
-| **[Demo guide](https://nitinksingh.com/e-commerce-agents/getting-started/demo-guide.html)** | Test users, the agent catalog, scenarios to try, and the screens gallery ([source](docs/demo-guide.md)) |
-| **[Roadmap](https://nitinksingh.com/e-commerce-agents/getting-started/roadmap.html)** | What shipped, what is in progress, and what is deliberately not done ([source](docs/roadmap.md)) |
+| Section                                                                                     | What's in it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **[Concepts](https://nitinksingh.com/e-commerce-agents/concepts/)**                         | 14 pages for readers new to agents — what an agent is, the agentic loop, tools, harnesses, why multi-agent, orchestration patterns, graphs, state and memory, grounding, guardrails, HITL, evaluation, observability and cost, production concerns                                                                                                                                                                                                                                                                                   |
+| **[Tutorials](https://nitinksingh.com/e-commerce-agents/tutorials/)**                       | 38 chapters. Chapters 00 to 32 ship Python and .NET (chapter 16's .NET side is a status stub and 20b is Python only); chapters 33 to 36 (injection and red team, structured output, memory, model providers) are Python only. Every chapter is gated in CI — the tests replay fixtures (Python) or drive a scripted client (.NET), so the whole suite runs with no key and no network                                                                                                                                                |
+| **[Architecture](https://nitinksingh.com/e-commerce-agents/architecture/)**                 | [System design](docs/architecture.md) · [agent flows](docs/agent-flows.md) · [database schema](docs/database-schema.md) · [API reference](docs/api-reference.md) · [frontend](docs/frontend.md) · [workflows](docs/workflows/README.md)                                                                                                                                                                                                                                                                                              |
+| **[Guides](https://nitinksingh.com/e-commerce-agents/guides/)**                             | [Adding an agent](docs/adding-an-agent.md) · [A2A 1.0](docs/a2a.md) · [approvals](docs/approvals.md) · [merchant proposals](docs/merchant-proposals.md) · [event autonomy](docs/event-autonomy.md) · [return lifecycle](docs/return-lifecycle.md) · [DevUI](docs/devui.md) · [MCP integration](docs/mcp-integration.md) · [telemetry](docs/telemetry.md) · [security](docs/security-guide.md) · [agent quality and evals](docs/agent-quality.md) · [MAF best practices](docs/maf-best-practices.md) · [releasing](docs/releasing.md) |
+| **[Getting Started](https://nitinksingh.com/e-commerce-agents/getting-started/)**           | [Quick start](docs/quick-start.md) · [configuration](docs/configuration.md) · [deployment](docs/deployment.md) · [troubleshooting](docs/troubleshooting.md)                                                                                                                                                                                                                                                                                                                                                                          |
+| **[Reference](https://nitinksingh.com/e-commerce-agents/reference/)**                       | [Python vs .NET parity matrix](docs/parity-matrix.md) · [agent audit matrix](docs/agent-audit-matrix.md) · [orchestration benchmark](docs/orchestration-benchmark.md) · [reported vs actual](docs/reported-vs-actual.md) · [glossary](tutorials/_shared/jargon-glossary.md) · [Mermaid style guide](tutorials/_shared/mermaid-style-guide.md)                                                                                                                                                                                        |
+| **[Demo guide](https://nitinksingh.com/e-commerce-agents/getting-started/demo-guide.html)** | Test users, the agent catalog, scenarios to try, and the screens gallery ([source](docs/demo-guide.md))                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **[Roadmap](https://nitinksingh.com/e-commerce-agents/getting-started/roadmap.html)**       | What shipped, what is in progress, and what is deliberately not done ([source](docs/roadmap.md))                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 Contributor-facing docs stay in the repo rather than on the site:
 [CONTRIBUTING.md](CONTRIBUTING.md) (setup, conventions, testing policy, PR checklist),
@@ -292,15 +292,15 @@ Contributor-facing docs stay in the repo rather than on the site:
 
 ## Tech stack
 
-| Layer | Technology |
-|-------|-----------|
-| Agent framework | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) v1 — Python (`agent-framework-core`) **and** .NET (`Microsoft.Agents.AI`) |
+| Layer               | Technology                                                                                                                                                                                                                           |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Agent framework     | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) v1 — Python (`agent-framework-core`) **and** .NET (`Microsoft.Agents.AI`)                                                                                  |
 | Agent communication | A2A 1.0 JSON-RPC (`/a2a/v1`, agent card at `/.well-known/agent-card.json`) and the legacy `/message:send` wire, on both stacks ([a2a.md](docs/a2a.md)), plus optional MCP for product and inventory data (flag-gated, `MCP_ENABLED`) |
-| LLM | OpenAI / Azure OpenAI, or any OpenAI-compatible endpoint (Ollama, vLLM, OpenRouter) |
-| Backend | Python 3.12 + FastAPI · .NET 11 + ASP.NET Core |
-| Data | PostgreSQL 16 + pgvector · Redis 8 |
-| Frontend | Next.js 16, React 19, Tailwind 4, shadcn/ui |
-| Telemetry | OpenTelemetry → .NET Aspire Dashboard |
+| LLM                 | OpenAI / Azure OpenAI, or any OpenAI-compatible endpoint (Ollama, vLLM, OpenRouter)                                                                                                                                                  |
+| Backend             | Python 3.12 + FastAPI · .NET 11 + ASP.NET Core                                                                                                                                                                                       |
+| Data                | PostgreSQL 16 + pgvector · Redis 8                                                                                                                                                                                                   |
+| Frontend            | Next.js 16, React 19, Tailwind 4, shadcn/ui                                                                                                                                                                                          |
+| Telemetry           | OpenTelemetry → .NET Aspire Dashboard                                                                                                                                                                                                |
 
 Versions, ports and every environment variable: **[Deployment](./docs/deployment.md)** and
 **[Configuration](./docs/configuration.md)**.
@@ -313,17 +313,17 @@ This is an active project. The short version of where it goes from here — the 
 checkboxes and the reasoning for the order, is on the
 **[Roadmap](https://nitinksingh.com/e-commerce-agents/getting-started/roadmap.html)**.
 
-| Next | What it is |
-|---|---|
+| Next                            | What it is                                                                                                                                                                                                                                                                                                        |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Azure and Microsoft Foundry** | The one-command Container Apps deployment ran from a clean subscription ([Deploy to Azure](#deploy-to-azure)). Next: Foundry features that need an Azure credential (hosted agents, evaluators logging to a project) and the measured cost of the larger topologies. The .NET 11 move is a separate, later change |
-| **Finish the gates** | The keyless parity gate runs in CI, but it covers only turns that call no model. A model-calling comparison across the two stacks needs a key, and the .NET eval suite still needs its baselines |
-| **Retrieval and tooling** | A typed filter DSL for `search_products`, the two MCP servers published to PyPI, and prompt caching — now measurable, because the cost counter ships |
+| **Finish the gates**            | The keyless parity gate runs in CI, but it covers only turns that call no model. A model-calling comparison across the two stacks needs a key, and the .NET eval suite still needs its baselines                                                                                                                  |
+| **Retrieval and tooling**       | A typed filter DSL for `search_products`, the two MCP servers published to PyPI, and prompt caching — now measurable, because the cost counter ships                                                                                                                                                              |
 
 No third backend is planned. The roadmap also records what is **deliberately not** planned, and why, so those are not mistaken
 for oversights.
 
-> **Watch this repository** to be notified when these land — use *Watch → Custom → Releases* for
-> release-only notifications, or *Watch → All Activity* to follow the work as it happens. Each
+> **Watch this repository** to be notified when these land — use _Watch → Custom → Releases_ for
+> release-only notifications, or _Watch → All Activity_ to follow the work as it happens. Each
 > release is written up in the [CHANGELOG](CHANGELOG.md), which says plainly when something never
 > worked and for how long.
 
@@ -340,12 +340,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed setup, conventions, testing 
 
 ---
 
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
 Built with [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) and the [A2A protocol](https://a2a-protocol.org/) as its wire format (A2A 1.0 on both stacks, [docs/a2a.md](docs/a2a.md)).
-
-**Built by [Nitin Singh](https://github.com/nitin27may)** &middot; [Documentation](https://nitinksingh.com/e-commerce-agents/) &middot; [More projects](https://nitinksingh.com/projects/)

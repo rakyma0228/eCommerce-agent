@@ -19,6 +19,8 @@
     <PackageReference Include="Aspire.Hosting.Redis" />
     <PackageReference Include="Aspire.Hosting.Python" />
     <PackageReference Include="Aspire.Hosting.JavaScript" />
+    <PackageReference Include="StackExchange.Redis" VersionOverride="2.13.26" />
+    <PackageReference Include="YamlDotNet" />
   </ItemGroup>
 
 </Project>
